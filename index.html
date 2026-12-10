@@ -342,7 +342,51 @@
       color: #475569;
     }
 
-    /* Bloque 1 Panel */
+    /* Para No Olvidar Box */
+    .no-olvidar-box {
+      margin-top: 1.75rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .no-olvidar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .no-olvidar-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #92400e;
+    }
+
+    .no-olvidar-hint {
+      font-size: 0.76rem;
+      color: #b45309;
+    }
+
+    .no-olvidar-box textarea {
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
+
+    .no-olvidar-box textarea:focus {
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+    }
+
+    /* Bloque 1 / 3 Panel */
     .b1-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
@@ -1002,7 +1046,8 @@
     body.printing-program #bloque3,
     body.printing-program #bitacora,
     body.printing-program footer,
-    body.printing-program .print-hide {
+    body.printing-program .print-hide,
+    body.printing-program .no-olvidar-box {
       display: none !important;
     }
 
@@ -1042,7 +1087,8 @@
     body.printing-eval #bloque3,
     body.printing-eval #bitacora,
     body.printing-eval footer,
-    body.printing-eval .eval-actions-top {
+    body.printing-eval .eval-actions-top,
+    body.printing-eval .no-olvidar-box {
       display: none !important;
     }
 
@@ -1077,15 +1123,14 @@
   <nav>
     <div class="nav-inner">
       <div class="nav-brand">
-        <img src="data:image/png;base64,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" alt="Conferencia Episcopal de Chile" style="height: 36px; width: auto; display: block;" />
-        <span style="border-left: 1px solid #cbd5e1; padding-left: 0.65rem;">Comisión Nacional de Pastoral Educativa</span>
+        <span class="nav-badge">CECh</span>
+        <span>Comisión Nacional de Pastoral Educativa</span>
       </div>
       <div class="nav-links">
         <a href="#programa">Itinerario</a>
-        <a href="#bloque1">Diálogo Óscar Pérez</a>
-        <a href="#bloque2">Evaluación y Lineamientos</a>
-        <a href="#bloque3">La Comisión que Soñamos</a>
-        <a href="#matriz2027">Insumos y Misa 2027</a>
+        <a href="#bloque2">1. Cosecha 2026</a>
+        <a href="#bloque3">2. Proyección 2027</a>
+        <a href="#bloque1">3. Óscar Pérez y CIEC</a>
         <a href="#bitacora">Bitácora</a>
       </div>
     </div>
@@ -1094,10 +1139,7 @@
   <header class="hero">
     <div class="hero-grid">
       <div>
-        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.15rem; flex-wrap: wrap;">
-          <img src="data:image/png;base64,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" alt="Logo Conferencia Episcopal de Chile" style="height: 54px; width: auto; display: block;" />
-          <span class="hero-kicker" style="margin-bottom: 0;">Área de Educación · Conferencia Episcopal de Chile</span>
-        </div>
+        <span class="hero-kicker">Área de Educación · Conferencia Episcopal de Chile</span>
         <h1>Jornada de Cierre 2026</h1>
         <div class="hero-meta">
           <span>Viernes 11 de diciembre de 2026</span>
@@ -1158,7 +1200,7 @@
           <div class="time-badge">11:30 - 11:45</div>
           <div class="timeline-content">
             <h4>Llegada y acogida fraterna</h4>
-            <p>Saludo inicial acompañados por el himno "Sembradores de esperanza", café de bienvenida y acceso digital a la hoja de ruta de la jornada.</p>
+            <p>Saludo inicial acompañados por el himno "Sembradores de esperanza", café de bienvenida y acceso digital mediante código QR al sitio web de la jornada.</p>
           </div>
         </div>
 
@@ -1171,18 +1213,50 @@
         </div>
 
         <div class="timeline-item highlight">
-          <div class="time-badge">12:05 - 13:15</div>
+          <div class="time-badge">12:05 - 13:20</div>
           <div class="timeline-content">
-            <h4>Bloque 1: Aprender y Discernir - Diálogo con Óscar Pérez (70 min)</h4>
-            <p>Conversatorio (20-25 min de exposición y 45 min de diálogo abierto) sobre tres ejes: escenario socio-cultural y juvenil chileno, rol de las familias hoy y centralidad de Cristo en una escuela católica en diálogo.</p>
+            <h4>Bloque 1 (Reconocer): Evaluar y Compartir - Cosecha de nuestras 4 metas 2026 (75 min)</h4>
+            <p>Valoración de los 4 objetivos del Plan Trienal, ronda de cosecha fraterna en círculo único (3 min por persona), síntesis colectiva e hito de cierre y luz verde al documento "Lineamientos generales para el reconocimiento eclesial de la escuela católica en Chile" (Edición oct. 2026).</p>
           </div>
         </div>
 
         <div class="timeline-item">
-          <div class="time-badge">13:15 - 13:30</div>
+          <div class="time-badge">13:20 - 14:30</div>
           <div class="timeline-content">
-            <h4>Foto oficial de la Comisión (15 min)</h4>
-            <p style="margin-bottom: 0.55rem;">Registro fotográfico de los integrantes de la Comisión Nacional junto a Óscar Pérez antes del almuerzo.</p>
+            <h4>Almuerzo fraterno (70 min)</h4>
+            <p>Mesa compartida y encuentro humano entre los participantes, sin tabla de trabajo ni presentaciones.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item highlight">
+          <div class="time-badge">14:30 - 15:40</div>
+          <div class="timeline-content">
+            <h4>Bloque 2 (Proyectar - Parte A): "La Comisión que soñamos" y Matriz 2027 (70 min)</h4>
+            <p>Trabajo personal breve con la ficha "La Comisión que soñamos", ronda en círculo único, agrupación por afinidad en la pizarra viva y asignación de responsables en la Matriz de Calendarización de Insumos 2027.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-badge">15:40 - 16:00</div>
+          <div class="timeline-content">
+            <h4>Pausa activa con sentido y acogida a Óscar Pérez (20 min)</h4>
+            <p>Café de tarde, recorrido libre por espacios significativos del lugar y bienvenida fraterna a Óscar Pérez antes de abrir el diálogo continental.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item highlight">
+          <div class="time-badge">16:00 - 17:05</div>
+          <div class="timeline-content">
+            <h4>Bloque 3 (Interpretar y Proyectar - Parte B): Diálogo con Óscar Pérez y horizonte CIEC 2027 (65 min)</h4>
+            <p>Conversatorio (20 min de exposición y 40 min de diálogo abierto) sobre escenario juvenil, rol de las familias y centralidad de Cristo en clave dialógica, conectando con el X Encuentro Interamericano de Pastoral Educativa (CIEC, 9 y 10 de abril 2027) y validando criterios para sus Eucaristías de Apertura y Cierre.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-badge">17:05 - 17:15</div>
+          <div class="timeline-content">
+            <h4>Foto oficial de la Comisión junto a Óscar Pérez (10 min)</h4>
+            <p style="margin-bottom: 0.55rem;">Registro fotográfico de los integrantes de la Comisión Nacional junto a Óscar Pérez antes de la oración final.</p>
             <a href="https://photos.app.goo.gl/iwEiSrgc9oCksreP7" target="_blank" rel="noopener" class="btn btn-outline btn-sm print-hide">
               Ver / Subir Fotos en Álbum del Encuentro
             </a>
@@ -1190,41 +1264,9 @@
         </div>
 
         <div class="timeline-item">
-          <div class="time-badge">13:30 - 14:30</div>
+          <div class="time-badge">17:15 - 17:30</div>
           <div class="timeline-content">
-            <h4>Almuerzo fraterno (60 min)</h4>
-            <p>Mesa compartida y encuentro humano entre los participantes, sin tabla de trabajo ni presentaciones.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item highlight">
-          <div class="time-badge">14:30 - 15:45</div>
-          <div class="timeline-content">
-            <h4>Bloque 2: Evaluar y Compartir - Cosecha de nuestras 4 metas 2026 (75 min)</h4>
-            <p>Valoración de los 4 objetivos del Plan Trienal, ronda de cosecha fraterna en círculo único (3 min por persona) e hito de cierre y luz verde al documento "Lineamientos generales para el reconocimiento eclesial de la escuela católica en Chile".</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="time-badge">15:45 - 16:15</div>
-          <div class="timeline-content">
-            <h4>Pausa activa con sentido (30 min)</h4>
-            <p>Café de tarde y recorrido libre por espacios significativos del lugar: la capilla, el Santuario María Auxiliadora o el estudio de Caetera Tolle.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item highlight">
-          <div class="time-badge">16:15 - 17:20</div>
-          <div class="timeline-content">
-            <h4>Bloque 3: Proyectar - "La Comisión que soñamos" y hoja de ruta 2027 (65 min)</h4>
-            <p>Trabajo personal breve, ronda de lectura en círculo único y registro vivo en este sitio proyectado en sala para consensuar sueños, calendarizar los insumos 2027 y validar ideas para la Misa Inaugural del Encuentro 2027.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="time-badge">17:20 - 17:30</div>
-          <div class="timeline-content">
-            <h4>Envío y cierre en sala (10 min)</h4>
+            <h4>Envío y cierre en sala (15 min)</h4>
             <p>Lectura breve de los acuerdos asumidos, oración de envío y agradecimiento por el servicio prestado durante el año.</p>
           </div>
         </div>
@@ -1233,7 +1275,7 @@
           <div class="time-badge">17:30 - 18:45</div>
           <div class="timeline-content">
             <h4>Traslado al Colegio de los Sagrados Corazones (75 min)</h4>
-            <p>Salida puntual en vehículos compartidos hacia el lugar del concierto.</p>
+            <p>Salida puntual a las 17:30 hrs en vehículos compartidos hacia el lugar del concierto.</p>
           </div>
         </div>
 
@@ -1245,74 +1287,22 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- NUEVA SECCIÓN: BLOQUE 1 DIÁLOGO CON ÓSCAR PÉREZ -->
-    <section id="bloque1" class="card-section">
-      <div class="section-header">
-        <div>
-          <span class="section-tag">2. Bloque 1 - Aprender y Discernir (12:05 - 13:15 hrs)</span>
-          <h2>Diálogo con Óscar Pérez</h2>
+      <!-- RECUADRO PARA NO OLVIDAR: ITINERARIO Y LOGÍSTICA -->
+      <div class="no-olvidar-box">
+        <div class="no-olvidar-header">
+          <span class="no-olvidar-title">Para no olvidar - Acuerdos prácticos y logística del día</span>
+          <span class="no-olvidar-hint">Se guarda automáticamente e integra al Acta</span>
         </div>
-      </div>
-
-      <div class="b1-grid">
-        <!-- Columna Izquierda: Ejes y Preguntas para el Conversatorio -->
-        <div class="b1-card">
-          <div>
-            <h3>Ejes y Preguntas Detonadoras del Conversatorio</h3>
-            <p style="font-size: 0.88rem; color: #475569; margin-top: 0.25rem;">
-              Formato: 20 a 25 minutos de exposición inicial seguidos de 45 minutos de conversación abierta en torno a tres claves:
-            </p>
-          </div>
-
-          <div class="axes-pills">
-            <span class="axis-badge">1. Escenario socio-cultural y juvenil</span>
-            <span class="axis-badge">2. Rol de las familias hoy</span>
-            <span class="axis-badge">3. Centralidad de Cristo en clave dialógica</span>
-          </div>
-
-          <div id="b1-questions-list" style="display: flex; flex-direction: column; gap: 0.55rem;"></div>
-
-          <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
-            <input type="text" id="b1-new-question" placeholder="Agregar otra pregunta o resonancia del diálogo..." onkeypress="if(event.key==='Enter') addB1Question()" />
-            <button class="btn btn-primary btn-sm" onclick="addB1Question()">+ Sumar</button>
-          </div>
-        </div>
-
-        <!-- Columna Derecha: Documentos y Enlaces de Referencia (CIEC / Ponencia) -->
-        <div class="b1-card">
-          <div>
-            <h3>Documentos y Referencias (CIEC / Diálogo)</h3>
-            <p style="font-size: 0.88rem; color: #475569; margin-top: 0.25rem;">
-              Espacio para compartir o dejar vinculados documentos de Óscar Pérez, insumos de la Confederación Interamericana de Educación Católica (CIEC) o síntesis posteriores:
-            </p>
-          </div>
-
-          <div id="b1-resources-list" style="display: flex; flex-direction: column; gap: 0.55rem;"></div>
-
-          <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.55rem;">
-            <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary);">Añadir enlace a documento o presentación:</span>
-            <input type="text" id="b1-res-title" placeholder="Título del documento (ej. Documento CIEC / Síntesis ponencia)" />
-            <div style="display: flex; gap: 0.5rem;">
-              <input type="url" id="b1-res-url" placeholder="https://..." />
-              <button class="btn btn-secondary btn-sm" onclick="addB1Resource()">Guardar</button>
-            </div>
-          </div>
-
-          <div class="form-group" style="margin-top: 0.25rem;">
-            <label for="b1-notes">Ideas fuerza o ecos clave recogidos del diálogo:</label>
-            <textarea id="b1-notes" rows="3" oninput="saveB1Notes()" placeholder="Anota aquí las principales luces recogidas de la conversación con Óscar Pérez..."></textarea>
-          </div>
-        </div>
+        <textarea id="no-olvidar-programa" rows="2" oninput="saveNoOlvidar()" placeholder="Anota aquí recordatorios clave de la jornada (ej. traslado en vehículos a las 17:30 hrs, contactos pendientes, agradecimientos)..."></textarea>
       </div>
     </section>
 
-    <!-- SECCIÓN 3: BLOQUE 2 EVALUACIÓN Y LINEAMIENTOS -->
+    <!-- SECCIÓN 2: BLOQUE 1 EVALUACIÓN Y LINEAMIENTOS -->
     <section id="bloque2" class="card-section">
       <div class="section-header">
         <div>
-          <span class="section-tag">3. Bloque 2 (14:30 - 15:45 hrs)</span>
+          <span class="section-tag">2. Bloque 1 - Reconocer (12:05 - 13:20 hrs)</span>
           <h2>Evaluar el Caminar y Cerrar Proceso Documental</h2>
         </div>
       </div>
@@ -1433,13 +1423,22 @@
           </a>
         </div>
       </div>
+
+      <!-- RECUADRO PARA NO OLVIDAR: EVALUACIÓN Y LINEAMIENTOS -->
+      <div class="no-olvidar-box">
+        <div class="no-olvidar-header">
+          <span class="no-olvidar-title">Para no olvidar - Acuerdos sobre Evaluación y Lineamientos</span>
+          <span class="no-olvidar-hint">Se guarda automáticamente e integra al Acta</span>
+        </div>
+        <textarea id="no-olvidar-bloque1" rows="2" oninput="saveNoOlvidar()" placeholder="Registra aquí el acuerdo de cierre documental, pasos para presentar los Lineamientos a la Asamblea Plenaria de la CECh o criterios de mejora..."></textarea>
+      </div>
     </section>
 
-    <!-- SECCIÓN 4: BLOQUE 3 PIZARRA VIVA -->
+    <!-- SECCIÓN 3: BLOQUE 2 PIZARRA VIVA Y MATRIZ 2027 -->
     <section id="bloque3" class="card-section">
       <div class="section-header">
         <div>
-          <span class="section-tag">4. Bloque 3 - Pizarra Viva en Sala (16:15 - 17:20 hrs)</span>
+          <span class="section-tag">3. Bloque 2 - Proyectar Parte A (14:30 - 15:40 hrs)</span>
           <h2>"La Comisión que Soñamos"</h2>
         </div>
         <button class="btn btn-outline btn-sm" onclick="resetDemoData()">Restaurar los 4 ejemplos base</button>
@@ -1526,39 +1525,123 @@
         </div>
       </div>
 
-      <!-- NUEVO BLOQUE LITÚRGICO: MISA INAUGURAL ENCUENTRO DE PASTORAL EDUCATIVA ABRIL 2027 -->
-      <div class="misa-panel">
-        <div class="section-header" style="border-bottom: none; padding-bottom: 0; margin-bottom: 1rem;">
+      <!-- RECUADRO PARA NO OLVIDAR: PROYECCIÓN 2027 -->
+      <div class="no-olvidar-box">
+        <div class="no-olvidar-header">
+          <span class="no-olvidar-title">Para no olvidar - Acuerdos sobre Proyección e Insumos 2027</span>
+          <span class="no-olvidar-hint">Se guarda automáticamente e integra al Acta</span>
+        </div>
+        <textarea id="no-olvidar-bloque2" rows="2" oninput="saveNoOlvidar()" placeholder="Anota aquí prioridades consensuadas, criterios de edición de las fichas Misión de Esperanza o fechas de próximas sesiones 2027..."></textarea>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: BLOQUE 3 DIÁLOGO CON ÓSCAR PÉREZ Y HORIZONTE CIEC 2027 -->
+    <section id="bloque1" class="card-section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">4. Bloque 3 - Interpretar y Proyectar Parte B (16:00 - 17:05 hrs)</span>
+          <h2>Diálogo con Óscar Pérez y Horizonte CIEC 2027</h2>
+        </div>
+      </div>
+
+      <div class="b1-grid">
+        <!-- Columna Izquierda: Ejes y Preguntas para el Conversatorio -->
+        <div class="b1-card">
           <div>
-            <span class="section-tag">Signo Celebrativo y Comunión Nacional · Abril 2027</span>
-            <h2>Guion y Signos para la Misa Inaugural - Encuentro de Pastoral Educativa 2027</h2>
-            <p style="font-size: 0.9rem; color: #475569; margin-top: 0.25rem;">
-              Ideas prácticas base para validar y enriquecer en sala, proyectando el servicio de la Comisión en la apertura litúrgica del Encuentro Nacional de abril 2027:
+            <h3>Ejes y Preguntas Detonadoras del Conversatorio</h3>
+            <p style="font-size: 0.88rem; color: #475569; margin-top: 0.25rem;">
+              Formato: 20 minutos de exposición inicial seguidos de 40 minutos de conversación abierta en torno a tres claves:
             </p>
           </div>
-          <button class="btn btn-outline btn-sm" onclick="resetMisaData()">Restaurar sugerencias base</button>
+
+          <div class="axes-pills">
+            <span class="axis-badge">1. Escenario socio-cultural y juvenil</span>
+            <span class="axis-badge">2. Rol de las familias hoy</span>
+            <span class="axis-badge">3. Centralidad de Cristo en clave dialógica</span>
+          </div>
+
+          <div id="b1-questions-list" style="display: flex; flex-direction: column; gap: 0.55rem;"></div>
+
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+            <input type="text" id="b1-new-question" placeholder="Agregar otra pregunta o resonancia del diálogo..." onkeypress="if(event.key==='Enter') addB1Question()" />
+            <button class="btn btn-primary btn-sm" onclick="addB1Question()">+ Sumar</button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Documentos y Enlaces de Referencia (CIEC / Ponencia) -->
+        <div class="b1-card">
+          <div>
+            <h3>Documentos y Referencias (CIEC / Diálogo)</h3>
+            <p style="font-size: 0.88rem; color: #475569; margin-top: 0.25rem;">
+              Espacio para compartir o dejar vinculados documentos de Óscar Pérez, insumos de la Confederación Interamericana de Educación Católica (CIEC) o síntesis posteriores:
+            </p>
+          </div>
+
+          <div id="b1-resources-list" style="display: flex; flex-direction: column; gap: 0.55rem;"></div>
+
+          <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.55rem;">
+            <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary);">Añadir enlace a documento o presentación:</span>
+            <input type="text" id="b1-res-title" placeholder="Título del documento (ej. Documento CIEC / Síntesis ponencia)" />
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="url" id="b1-res-url" placeholder="https://..." />
+              <button class="btn btn-secondary btn-sm" onclick="addB1Resource()">Guardar</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 0.25rem;">
+            <label for="b1-notes">Ideas fuerza o ecos clave recogidos del diálogo:</label>
+            <textarea id="b1-notes" rows="3" oninput="saveB1Notes()" placeholder="Anota aquí las principales luces recogidas de la conversación con Óscar Pérez..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE LITÚRGICO: X ENCUENTRO INTERAMERICANO DE PASTORAL EDUCATIVA - CIEC (9 Y 10 DE ABRIL 2027) -->
+      <div class="misa-panel">
+        <div class="section-header" style="border-bottom: none; padding-bottom: 0; margin-bottom: 1rem;">
+          <div style="max-width: 720px;">
+            <span class="section-tag">Comunión Continental y Hospitalidad Eclesial · 9 y 10 de abril 2027</span>
+            <h2>Propuesta Litúrgica: X Encuentro Interamericano de Pastoral Educativa (CIEC)</h2>
+            <p style="font-size: 0.9rem; color: #475569; margin-top: 0.25rem;">
+              Lema: <strong>"Custodiar la humanidad: Cuidar la vida, humanizar la tecnología y tejer caminos de paz"</strong>. Revisa y ajusta en sala los signos para las Eucaristías de Apertura (viernes 9) y Cierre (sábado 10 de abril, Octava de Pascua):
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <a href="https://docs.google.com/document/d/1ms0vx-bwFmYJNG-CVrw-5USBxvlwpjltD-S1qLVTnH4/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              Abrir Borrador Litúrgico (Google Docs)
+            </a>
+            <button class="btn btn-outline btn-sm" onclick="resetMisaData()">Restaurar sugerencias base</button>
+          </div>
         </div>
 
         <div class="misa-box">
           <div class="misa-grid">
             <div class="form-group">
-              <label for="misa-monicion">1. Monición de Entrada y Sentido (Acogida de las diócesis):</label>
+              <label for="misa-monicion">1. Ritos Iniciales y Acogida de Delegaciones (Viernes 9 de abril):</label>
               <textarea id="misa-monicion" rows="4" oninput="saveMisa()"></textarea>
             </div>
             <div class="form-group">
-              <label for="misa-signos">2. Signos Procesionales / Palabra (Mapa, luz, semillas o ruta):</label>
+              <label for="misa-signos">2. Liturgia de la Palabra y Oración Universal (Idiomas y 3 ejes):</label>
               <textarea id="misa-signos" rows="4" oninput="saveMisa()"></textarea>
             </div>
             <div class="form-group">
-              <label for="misa-ofrendas">3. Presentación de Ofrendas (Frutos del caminar y comunidades):</label>
+              <label for="misa-ofrendas">3. Presentación de Dones y Despedida (Apertura - Viernes 9):</label>
               <textarea id="misa-ofrendas" rows="4" oninput="saveMisa()"></textarea>
             </div>
             <div class="form-group">
-              <label for="misa-envio">4. Oración de Envío, Cantos ("Sembradores de esperanza") y Equipo:</label>
+              <label for="misa-envio">4. Misa de Cierre y Envío Misionero (Sábado 10 de abril):</label>
               <textarea id="misa-envio" rows="4" oninput="saveMisa()"></textarea>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- RECUADRO PARA NO OLVIDAR: ÓSCAR PÉREZ Y CIEC ABRIL 2027 -->
+      <div class="no-olvidar-box">
+        <div class="no-olvidar-header">
+          <span class="no-olvidar-title">Para no olvidar - Acuerdos sobre Diálogo CIEC y Liturgias Abril 2027</span>
+          <span class="no-olvidar-hint">Se guarda automáticamente e integra al Acta</span>
+        </div>
+        <textarea id="no-olvidar-bloque3" rows="2" oninput="saveNoOlvidar()" placeholder="Registra aquí compromisos con Óscar Pérez / CIEC, responsables del guion litúrgico o coordinaciones para el 9 y 10 de abril 2027..."></textarea>
       </div>
     </section>
 
@@ -1573,8 +1656,8 @@
 
       <div class="bitacora-box">
         <div class="form-group">
-          <label for="closing-notes">Acuerdos operativos, validación de Lineamientos y observaciones finales para el Área de Educación de la CECh:</label>
-          <textarea id="closing-notes" rows="4" oninput="saveNotes()" placeholder="Registra aquí los acuerdos clave tomados en sala (ej. validación final de los Lineamientos de Reconocimiento Eclesial, fechas de próximas sesiones 2027, compromisos de coordinación)..."></textarea>
+          <label for="closing-notes">Síntesis general de acuerdos operativos y observaciones finales para el Área de Educación de la CECh:</label>
+          <textarea id="closing-notes" rows="4" oninput="saveNotes()" placeholder="Registra aquí la síntesis global de cierre de la jornada (todos los recuadros 'Para no olvidar' se exportan automáticamente junto a este resumen)..."></textarea>
         </div>
 
         <div class="export-actions">
@@ -1591,7 +1674,6 @@
   </main>
 
   <footer>
-    <img src="data:image/png;base64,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" alt="Conferencia Episcopal de Chile" style="height: 44px; width: auto; margin: 0 auto 0.75rem; display: block; opacity: 0.9;" />
     <strong>Comisión Nacional de Pastoral Educativa</strong>
     Área de Educación - Conferencia Episcopal de Chile (CECh) | Santiago, 11 de diciembre de 2026
   </footer>
@@ -1601,7 +1683,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <span style="font-size:0.75rem; font-weight:700; color:var(--secondary); text-transform:uppercase;">Síntesis para Validación (Bloque 2)</span>
+          <span style="font-size:0.75rem; font-weight:700; color:var(--secondary); text-transform:uppercase;">Síntesis para Validación (Bloque 1)</span>
           <h3 style="color: var(--primary);">Lineamientos para el Reconocimiento Oficial de la Escuela Católica</h3>
         </div>
         <button class="btn btn-outline btn-sm" onclick="closeModal('modal-lineamientos')">Cerrar</button>
@@ -1634,19 +1716,20 @@
   </div>
 
   <script>
-    const STORAGE_KEY_B1_Q   = 'cech_ped_b1_q_2026_v7';
-    const STORAGE_KEY_B1_RES = 'cech_ped_b1_res_2026_v7';
-    const STORAGE_KEY_B1_NOT = 'cech_ped_b1_not_2026_v7';
-    const STORAGE_KEY_EVAL   = 'cech_ped_eval_2026_v7';
-    const STORAGE_KEY_DREAMS = 'cech_ped_dreams_2026_v7';
-    const STORAGE_KEY_MATRIX = 'cech_ped_matrix_2027_v7';
-    const STORAGE_KEY_MISA   = 'cech_ped_misa_2027_v7';
-    const STORAGE_KEY_NOTES  = 'cech_ped_notes_2026_v7';
+    const STORAGE_KEY_B1_Q   = 'cech_ped_b1_q_2026_v9';
+    const STORAGE_KEY_B1_RES = 'cech_ped_b1_res_2026_v9';
+    const STORAGE_KEY_B1_NOT = 'cech_ped_b1_not_2026_v9';
+    const STORAGE_KEY_EVAL   = 'cech_ped_eval_2026_v9';
+    const STORAGE_KEY_DREAMS = 'cech_ped_dreams_2026_v9';
+    const STORAGE_KEY_MATRIX = 'cech_ped_matrix_2027_v9';
+    const STORAGE_KEY_MISA   = 'cech_ped_misa_ciec_2027_v9';
+    const STORAGE_KEY_NOTES  = 'cech_ped_notes_2026_v9';
+    const STORAGE_KEY_NO_OLV = 'cech_ped_no_olvidar_2026_v9';
 
     let currentFilter = 'TODOS';
     let currentSlideIdx = 0;
 
-    /* Datos iniciales Bloque 1 */
+    /* Datos iniciales Bloque 3 (Óscar Pérez / CIEC) */
     const defaultB1Questions = [
       '¿Qué signos de esperanza y qué urgencias culturales observan hoy desde la mirada regional/interamericana (CIEC) en las escuelas católicas?',
       '¿Cómo acompañar a las familias y educadores para sostener la alianza educativa en contextos de fragilidad y desgaste?',
@@ -1661,12 +1744,12 @@
       }
     ];
 
-    /* Datos iniciales Misa Inaugural Abril 2027 */
+    /* Datos iniciales Propuesta Litúrgica X Encuentro Interamericano CIEC (9 y 10 abril 2027) */
     const defaultMisa = {
-      monicion: 'Acogida festiva desde las distintas diócesis y agrupaciones educativas del país: reconocer que caminamos juntos como red viva que escucha, anuncia y sirve bajo el lema "Sembradores de esperanza".',
-      signos: 'Procesión de entrada con delegados diocesanos portando el mapa de Chile, un cirio encendido y las fichas de la ruta permanente "Misión de Esperanza", simbolizando el vínculo entre fe, territorio y escuela.',
-      ofrendas: 'Junto al pan y el vino, presentar los frutos del trabajo pastoral de los colegios (proyectos solidarios, acompañamiento a familias y compromiso de los coordinadores pastorales).',
-      envio: 'Bendición de envío a los equipos diocesanos y escolares, entrega simbólica de orientaciones pastorales 2027 y canto final "Sembradores de esperanza". Responsables guion: [Por definir]'
+      monicion: 'Procesión de entrada con delegaciones de educadores de los países participantes de la CIEC portando la Cruz del Encuentro, la Biblia y recipientes con tierra de las naciones de América. Aspersión bautismal con agua bendita en el gozo de la II Semana de Pascua.',
+      signos: 'Entronización del Evangeliario con cirios portados por docentes de educación pública y privada. Lecturas propias del viernes de la II Semana de Pascua (Hch 5, 34-42; Sal 26; Jn 6, 1-15). Oración Universal por las delegaciones en lenguas originarias y principales idiomas del continente (Español, Portugués, Inglés y Francés) en torno a Vida, Tecnología y Paz.',
+      ofrendas: 'Junto al pan y el vino, representantes de instituciones de la CIEC presentan dispositivos tecnológicos (signo de humanizar el trabajo digital) y plantas nativas. Bendición final e invocación a Nuestra Señora del Carmen, Patrona de Chile, con canto mariano continental.',
+      envio: 'Sábado 10 de abril (Eucaristía de Cierre y Envío): Tras la comunión, entrega a cada delegación participante de la "Luz de la Esperanza" (cirio encendido en el Cirio Pascual) y la Carta Compromiso de la Educación Católica Interamericana, integrando a comunidades locales de Santiago. Responsables guion: [Por definir]'
     };
 
     const slidesData = [
@@ -1801,7 +1884,29 @@
       }
     ];
 
-    /* Bloque 1: Preguntas y Recursos CIEC / Óscar Pérez */
+    /* Para No Olvidar (Apuntes por sección) */
+    function saveNoOlvidar() {
+      const data = {
+        programa: document.getElementById('no-olvidar-programa').value,
+        bloque1: document.getElementById('no-olvidar-bloque1').value,
+        bloque2: document.getElementById('no-olvidar-bloque2').value,
+        bloque3: document.getElementById('no-olvidar-bloque3').value
+      };
+      localStorage.setItem(STORAGE_KEY_NO_OLV, JSON.stringify(data));
+      flashStatus('Apunte "Para no olvidar" guardado');
+    }
+
+    function loadNoOlvidar() {
+      const saved = localStorage.getItem(STORAGE_KEY_NO_OLV);
+      if (!saved) return;
+      const data = JSON.parse(saved);
+      if (data.programa) document.getElementById('no-olvidar-programa').value = data.programa;
+      if (data.bloque1) document.getElementById('no-olvidar-bloque1').value = data.bloque1;
+      if (data.bloque2) document.getElementById('no-olvidar-bloque2').value = data.bloque2;
+      if (data.bloque3) document.getElementById('no-olvidar-bloque3').value = data.bloque3;
+    }
+
+    /* Diálogo Óscar Pérez / CIEC */
     function loadB1Questions() {
       const saved = localStorage.getItem(STORAGE_KEY_B1_Q);
       return saved ? JSON.parse(saved) : [...defaultB1Questions];
@@ -1827,7 +1932,7 @@
       localStorage.setItem(STORAGE_KEY_B1_Q, JSON.stringify(list));
       inp.value = '';
       renderB1Questions();
-      flashStatus('Pregunta añadida al Bloque 1');
+      flashStatus('Pregunta añadida al Bloque 3');
     }
 
     function deleteB1Question(idx) {
@@ -1874,7 +1979,7 @@
       titleInp.value = '';
       urlInp.value = '';
       renderB1Resources();
-      flashStatus('Documento vinculado en Bloque 1');
+      flashStatus('Documento vinculado en Bloque 3');
     }
 
     function deleteB1Resource(idx) {
@@ -1894,7 +1999,7 @@
       if (saved) document.getElementById('b1-notes').value = saved;
     }
 
-    /* Misa Inaugural Abril 2027 */
+    /* Propuesta Litúrgica CIEC Abril 2027 */
     function loadMisa() {
       const saved = localStorage.getItem(STORAGE_KEY_MISA);
       const data = saved ? JSON.parse(saved) : defaultMisa;
@@ -1912,11 +2017,11 @@
         envio: document.getElementById('misa-envio').value
       };
       localStorage.setItem(STORAGE_KEY_MISA, JSON.stringify(data));
-      flashStatus('Guion Misa Inaugural 2027 guardado');
+      flashStatus('Propuesta litúrgica CIEC 2027 guardada');
     }
 
     function resetMisaData() {
-      if (confirm('¿Restaurar las sugerencias base para la Misa Inaugural de abril 2027?')) {
+      if (confirm('¿Restaurar las sugerencias base de la propuesta litúrgica CIEC (abril 2027)?')) {
         localStorage.setItem(STORAGE_KEY_MISA, JSON.stringify(defaultMisa));
         loadMisa();
       }
@@ -1959,7 +2064,7 @@
       renderSlide();
     }
 
-    /* Evaluación Bloque 2 */
+    /* Evaluación Bloque 1 */
     function saveEval() {
       const levels = Array.from(document.querySelectorAll('.eval-level')).map(s => s.value);
       const data = {
@@ -1987,7 +2092,7 @@
       if (data.aprendizajes) document.getElementById('eval-aprendizajes').value = data.aprendizajes;
     }
 
-    /* Muro de Sueños Bloque 3 */
+    /* Muro de Sueños Bloque 2 */
     function loadDreams() {
       const saved = localStorage.getItem(STORAGE_KEY_DREAMS);
       return saved ? JSON.parse(saved) : [...defaultDreams];
@@ -2184,6 +2289,11 @@
       const retos = document.getElementById('eval-retos').value.trim();
       const aprendizajes = document.getElementById('eval-aprendizajes').value.trim();
 
+      const noOlvProg = document.getElementById('no-olvidar-programa').value.trim();
+      const noOlvB1   = document.getElementById('no-olvidar-bloque1').value.trim();
+      const noOlvB2   = document.getElementById('no-olvidar-bloque2').value.trim();
+      const noOlvB3   = document.getElementById('no-olvidar-bloque3').value.trim();
+
       const objNames = [
         'Obj. 1 (Escucha y diálogo zonal/diocesano)',
         'Obj. 2 (Apoyo a Agrupaciones Diocesanas)',
@@ -2198,12 +2308,13 @@
       lines.push('====================================================================');
       lines.push('');
 
-      lines.push('1. DIÁLOGO CON ÓSCAR PÉREZ (BLOQUE 1):');
-      if (b1Notes) lines.push('- Ecos e ideas fuerza: ' + b1Notes);
-      b1Res.forEach(r => lines.push('- Documento/Enlace: ' + r.title + ' (' + r.url + ')'));
-      lines.push('');
+      if (noOlvProg) {
+        lines.push('0. PARA NO OLVIDAR - LOGÍSTICA Y ACUERDOS DEL DÍA:');
+        lines.push('   ' + noOlvProg);
+        lines.push('');
+      }
 
-      lines.push('2. EVALUACIÓN DEL CAMINAR 2026 Y HITO DOCUMENTAL (BLOQUE 2):');
+      lines.push('1. EVALUACIÓN DEL CAMINAR 2026 Y HITO DOCUMENTAL (BLOQUE 1 - 12:05 HRS):');
       objNames.forEach((name, i) => {
         lines.push('- ' + name + ': Nivel ' + (levels[i] || 'Sin evaluar'));
       });
@@ -2211,9 +2322,10 @@
       if (retos) lines.push('  * Retos y ajustes: ' + retos);
       if (aprendizajes) lines.push('  * Aprendizajes clave: ' + aprendizajes);
       lines.push('- Hito Documental: Validación técnica de "Lineamientos generales para el reconocimiento eclesial de la escuela católica en Chile" (Edición octubre 2026) para su presentación al Área de Educación y trámite ante la Asamblea Plenaria de la CECh.');
+      if (noOlvB1) lines.push('  * Para no olvidar (Evaluación y Lineamientos): ' + noOlvB1);
       lines.push('');
 
-      lines.push('3. COSECHA DE "LA COMISIÓN QUE SOÑAMOS" (BLOQUE 3):');
+      lines.push('2. COSECHA DE "LA COMISIÓN QUE SOÑAMOS" (BLOQUE 2 - 14:30 HRS):');
       dreams.forEach((d, idx) => {
         lines.push((idx + 1) + '. [' + d.category + '] (' + d.author + ')');
         if (d.dream1) lines.push('   - Contará con: ' + d.dream1);
@@ -2221,7 +2333,7 @@
       });
       lines.push('');
 
-      lines.push('4. CALENDARIZACIÓN DE INSUMOS 2027 Y RESPONSABLES:');
+      lines.push('3. CALENDARIZACIÓN DE INSUMOS 2027 Y RESPONSABLES:');
       matrixRows.forEach(r => {
         const trim = (r.trimestre || '').replace(/\s+/g, ' ').trim();
         const insumo = (r.insumo || '').replace(/\s+/g, ' ').trim();
@@ -2231,19 +2343,30 @@
         lines.push('  Responsables: ' + resp);
         lines.push('');
       });
+      if (noOlvB2) {
+        lines.push('  * Para no olvidar (Proyección 2027): ' + noOlvB2);
+        lines.push('');
+      }
 
-      lines.push('5. IDEAS PARA GUION DE MISA INAUGURAL - ENCUENTRO ABRIL 2027:');
-      lines.push('- Monición de entrada: ' + document.getElementById('misa-monicion').value.trim());
-      lines.push('- Signos procesionales: ' + document.getElementById('misa-signos').value.trim());
-      lines.push('- Ofrendas: ' + document.getElementById('misa-ofrendas').value.trim());
-      lines.push('- Envío y cantos: ' + document.getElementById('misa-envio').value.trim());
+      lines.push('4. DIÁLOGO CON ÓSCAR PÉREZ Y HORIZONTE CIEC (BLOQUE 3 - 16:00 HRS):');
+      if (b1Notes) lines.push('- Ecos e ideas fuerza: ' + b1Notes);
+      b1Res.forEach(r => lines.push('- Documento/Enlace: ' + r.title + ' (' + r.url + ')'));
+      lines.push('');
+
+      lines.push('5. PROPUESTA LITÚRGICA X ENCUENTRO INTERAMERICANO CIEC (9 Y 10 ABRIL 2027):');
+      lines.push('- Borrador de referencia: https://docs.google.com/document/d/1ms0vx-bwFmYJNG-CVrw-5USBxvlwpjltD-S1qLVTnH4/edit?usp=sharing');
+      lines.push('- Ritos iniciales y acogida delegaciones (9 abril): ' + document.getElementById('misa-monicion').value.trim());
+      lines.push('- Palabra y Oración Universal continental: ' + document.getElementById('misa-signos').value.trim());
+      lines.push('- Presentación de dones y despedida (9 abril): ' + document.getElementById('misa-ofrendas').value.trim());
+      lines.push('- Misa de Cierre y Envío Misionero (10 abril): ' + document.getElementById('misa-envio').value.trim());
+      if (noOlvB3) lines.push('- Para no olvidar (CIEC y Liturgias Abril 2027): ' + noOlvB3);
       lines.push('');
 
       lines.push('6. MEMORIA VISUAL Y ÁLBUM DEL ENCUENTRO:');
       lines.push('- Álbum compartido Google Fotos: https://photos.app.goo.gl/iwEiSrgc9oCksreP7');
       lines.push('');
 
-      lines.push('7. ACUERDOS FINALES Y OBSERVACIONES:');
+      lines.push('7. SÍNTESIS FINAL Y OBSERVACIONES GENERALES:');
       lines.push(notes || '(Sin observaciones adicionales registradas)');
 
       return lines.join('\n');
@@ -2300,6 +2423,7 @@
     }
 
     // Init
+    loadNoOlvidar();
     renderB1Questions();
     renderB1Resources();
     loadB1Notes();
