@@ -298,6 +298,7 @@
       transition: all 0.2s;
       position: relative;
       text-align: left;
+      font-family: inherit;
     }
 
     .arc-step:hover {
@@ -1202,11 +1203,11 @@
         <span style="border-left: 1px solid #cbd5e1; padding-left: 0.65rem;">Comisión Nacional de Pastoral Educativa</span>
       </div>
       <div class="tab-bar" role="tablist">
-        <button class="tab-btn active" data-target="view-programa" onclick="switchView('view-programa')">Itinerario</button>
-        <button class="tab-btn" data-target="view-bloque1" onclick="switchView('view-bloque1')">1. Cosecha 2026</button>
-        <button class="tab-btn" data-target="view-bloque2" onclick="switchView('view-bloque2')">2. Proyección 2027</button>
-        <button class="tab-btn" data-target="view-bloque3" onclick="switchView('view-bloque3')">3. Óscar Pérez y CIEC</button>
-        <button class="tab-btn" data-target="view-bitacora" onclick="switchView('view-bitacora')">Bitácora y Acta</button>
+        <button type="button" class="tab-btn active" data-target="view-programa" onclick="switchView('view-programa')">Itinerario</button>
+        <button type="button" class="tab-btn" data-target="view-bloque1" onclick="switchView('view-bloque1')">1. Cosecha 2026</button>
+        <button type="button" class="tab-btn" data-target="view-bloque2" onclick="switchView('view-bloque2')">2. Proyección 2027</button>
+        <button type="button" class="tab-btn" data-target="view-bloque3" onclick="switchView('view-bloque3')">3. Óscar Pérez y CIEC</button>
+        <button type="button" class="tab-btn" data-target="view-bitacora" onclick="switchView('view-bitacora')">Bitácora y Acta</button>
       </div>
     </div>
   </nav>
@@ -1261,22 +1262,22 @@
     <div class="arc-banner">
       <div class="arc-title">Itinerario Sinodal de la Jornada · Haz clic en cada etapa para abrir su espacio de trabajo</div>
       <div class="arc-grid">
-        <button class="arc-step active" data-arc="view-programa" onclick="switchView('view-programa')">
+        <button type="button" class="arc-step active" data-arc="view-programa" onclick="switchView('view-programa')">
           <span class="arc-step-time">11:30 - 12:05 hrs</span>
           <span class="arc-step-name">Acogida y Oración</span>
           <span class="arc-step-sub">Mapa de Chile y programa del día</span>
         </button>
-        <button class="arc-step" data-arc="view-bloque1" onclick="switchView('view-bloque1')">
+        <button type="button" class="arc-step" data-arc="view-bloque1" onclick="switchView('view-bloque1')">
           <span class="arc-step-time">12:05 - 13:20 hrs</span>
           <span class="arc-step-name">1. Reconocer (2026)</span>
           <span class="arc-step-sub">Cosecha 4 metas y Lineamientos</span>
         </button>
-        <button class="arc-step" data-arc="view-bloque2" onclick="switchView('view-bloque2')">
+        <button type="button" class="arc-step" data-arc="view-bloque2" onclick="switchView('view-bloque2')">
           <span class="arc-step-time">14:30 - 15:40 hrs</span>
           <span class="arc-step-name">2. Proyectar (2027)</span>
           <span class="arc-step-sub">La Comisión que soñamos y Matriz</span>
         </button>
-        <button class="arc-step" data-arc="view-bloque3" onclick="switchView('view-bloque3')">
+        <button type="button" class="arc-step" data-arc="view-bloque3" onclick="switchView('view-bloque3')">
           <span class="arc-step-time">16:00 - 17:05 hrs</span>
           <span class="arc-step-name">3. Interpretar y Enviar</span>
           <span class="arc-step-sub">Óscar Pérez y Misa CIEC Abril 2027</span>
@@ -1297,7 +1298,7 @@
               <h2>Itinerario General de la Jornada</h2>
             </div>
           </div>
-          <button class="btn btn-glass btn-sm print-hide" onclick="printSyntheticProgram()">Imprimir Programa Sintético</button>
+          <button type="button" class="btn btn-glass btn-sm print-hide" onclick="printSyntheticProgram()">Imprimir Programa Sintético</button>
         </div>
 
         <div class="block-body">
@@ -1409,7 +1410,7 @@
 
           <div class="block-nav-footer">
             <span style="font-size: 0.85rem; color: var(--text-muted);">Siguiente paso de la jornada:</span>
-            <button class="btn btn-primary" onclick="switchView('view-bloque1')">Ir al Bloque 1: Cosecha 2026 &rarr;</button>
+            <button type="button" class="btn btn-primary" onclick="switchView('view-bloque1')">Ir al Bloque 1: Cosecha 2026 &rarr;</button>
           </div>
         </div>
       </section>
@@ -1428,7 +1429,7 @@
               <h2>Evaluar el Caminar 2026 y Cerrar Proceso Documental</h2>
             </div>
           </div>
-          <button class="btn btn-glass btn-sm eval-actions-top" onclick="exportEvalPDF()">Descargar Síntesis Evaluación (PDF)</button>
+          <button type="button" class="btn btn-glass btn-sm eval-actions-top" onclick="exportEvalPDF()">Descargar Síntesis Evaluación (PDF)</button>
         </div>
 
         <div class="block-body">
@@ -1535,7 +1536,7 @@
               </p>
             </div>
             <div class="doc-links-bar">
-              <button class="btn btn-secondary" onclick="openModal('modal-lineamientos')">
+              <button type="button" class="btn btn-secondary" onclick="openModal('modal-lineamientos')">
                 Ver Presentación Síntesis (12 Láminas)
               </button>
               <a href="https://docs.google.com/document/d/1Ao_C2Wdh2yVe5oyjQJjBrVXhnlLD2vpDFXn2yHsR8gM/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary">
@@ -1553,8 +1554,8 @@
           </div>
 
           <div class="block-nav-footer">
-            <button class="btn btn-outline" onclick="switchView('view-programa')">&larr; Volver al Itinerario</button>
-            <button class="btn btn-primary" onclick="switchView('view-bloque2')">Ir al Bloque 2: Proyección 2027 &rarr;</button>
+            <button type="button" class="btn btn-outline" onclick="switchView('view-programa')">&larr; Volver al Itinerario</button>
+            <button type="button" class="btn btn-primary" onclick="switchView('view-bloque2')">Ir al Bloque 2: Proyección 2027 &rarr;</button>
           </div>
         </div>
       </section>
@@ -1573,7 +1574,7 @@
               <h2>"La Comisión que Soñamos" y Matriz 2027</h2>
             </div>
           </div>
-          <button class="btn btn-glass btn-sm" onclick="resetDemoData()">Restaurar los 4 ejemplos base</button>
+          <button type="button" class="btn btn-glass btn-sm" onclick="resetDemoData()">Restaurar los 4 ejemplos base</button>
         </div>
 
         <div class="block-body">
@@ -1610,17 +1611,17 @@
             </div>
 
             <div style="display: flex; justify-content: flex-end;">
-              <button class="btn btn-primary" onclick="addDream()">+ Agregar al Muro de la Comisión</button>
+              <button type="button" class="btn btn-primary" onclick="addDream()">+ Agregar al Muro de la Comisión</button>
             </div>
           </div>
 
           <div class="filter-bar" id="filter-bar">
             <span style="font-size: 0.82rem; font-weight: 600; color: #64748b;">Filtrar por afinidad:</span>
-            <button class="filter-chip active" data-filter="TODOS" onclick="setFilter('TODOS', this)">Todos (<span id="count-all">0</span>)</button>
-            <button class="filter-chip" data-filter="Acompañamiento diocesano" onclick="setFilter('Acompañamiento diocesano', this)">Acompañamiento diocesano</button>
-            <button class="filter-chip" data-filter="Liderazgo y formación" onclick="setFilter('Liderazgo y formación', this)">Liderazgo y formación</button>
-            <button class="filter-chip" data-filter="Incidencia y diálogo" onclick="setFilter('Incidencia y diálogo', this)">Incidencia y diálogo</button>
-            <button class="filter-chip" data-filter="Comunicación y redes" onclick="setFilter('Comunicación y redes', this)">Comunicación y redes</button>
+            <button type="button" class="filter-chip active" data-filter="TODOS" onclick="setFilter('TODOS', this)">Todos (<span id="count-all">0</span>)</button>
+            <button type="button" class="filter-chip" data-filter="Acompañamiento diocesano" onclick="setFilter('Acompañamiento diocesano', this)">Acompañamiento diocesano</button>
+            <button type="button" class="filter-chip" data-filter="Liderazgo y formación" onclick="setFilter('Liderazgo y formación', this)">Liderazgo y formación</button>
+            <button type="button" class="filter-chip" data-filter="Incidencia y diálogo" onclick="setFilter('Incidencia y diálogo', this)">Incidencia y diálogo</button>
+            <button type="button" class="filter-chip" data-filter="Comunicación y redes" onclick="setFilter('Comunicación y redes', this)">Comunicación y redes</button>
           </div>
 
           <div class="dreams-wall" id="dreams-wall"></div>
@@ -1635,8 +1636,8 @@
                 </p>
               </div>
               <div class="matrix-actions" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                <button class="btn btn-primary btn-sm" onclick="addMatrixRow()">+ Agregar Fila</button>
-                <button class="btn btn-outline btn-sm" onclick="resetMatrixData()">Restaurar propuesta base</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="addMatrixRow()">+ Agregar Fila</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetMatrixData()">Restaurar propuesta base</button>
               </div>
             </div>
 
@@ -1665,8 +1666,8 @@
           </div>
 
           <div class="block-nav-footer">
-            <button class="btn btn-outline" onclick="switchView('view-bloque1')">&larr; Volver al Bloque 1</button>
-            <button class="btn btn-primary" onclick="switchView('view-bloque3')">Ir al Bloque 3: Óscar Pérez y CIEC &rarr;</button>
+            <button type="button" class="btn btn-outline" onclick="switchView('view-bloque1')">&larr; Volver al Bloque 1</button>
+            <button type="button" class="btn btn-primary" onclick="switchView('view-bloque3')">Ir al Bloque 3: Óscar Pérez y CIEC &rarr;</button>
           </div>
         </div>
       </section>
@@ -1710,7 +1711,7 @@
 
               <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
                 <input type="text" id="b1-new-question" placeholder="Agregar otra pregunta o resonancia del diálogo..." onkeypress="if(event.key==='Enter') addB1Question()" />
-                <button class="btn btn-primary btn-sm" onclick="addB1Question()">+ Sumar</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="addB1Question()">+ Sumar</button>
               </div>
             </div>
 
@@ -1729,7 +1730,7 @@
                 <input type="text" id="b1-res-title" placeholder="Título del documento (ej. Documento CIEC / Síntesis ponencia)" />
                 <div style="display: flex; gap: 0.5rem;">
                   <input type="url" id="b1-res-url" placeholder="https://..." />
-                  <button class="btn btn-secondary btn-sm" onclick="addB1Resource()">Guardar</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="addB1Resource()">Guardar</button>
                 </div>
               </div>
 
@@ -1749,7 +1750,7 @@
                   Lema: <strong>"Custodiar la humanidad: Cuidar la vida, humanizar la tecnología y tejer caminos de paz"</strong>. Revisa y ajusta en sala los signos para las Eucaristías de Apertura (viernes 9) y Cierre (sábado 10 de abril, Octava de Pascua):
                 </p>
               </div>
-              <button class="btn btn-outline btn-sm" onclick="resetMisaData()">Restaurar sugerencias base</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetMisaData()">Restaurar sugerencias base</button>
             </div>
 
             <div class="misa-box">
@@ -1783,8 +1784,8 @@
           </div>
 
           <div class="block-nav-footer">
-            <button class="btn btn-outline" onclick="switchView('view-bloque2')">&larr; Volver al Bloque 2</button>
-            <button class="btn btn-accent" onclick="switchView('view-bitacora')">Ir al Cierre: Bitácora y Acta Ejecutiva &rarr;</button>
+            <button type="button" class="btn btn-outline" onclick="switchView('view-bloque2')">&larr; Volver al Bloque 2</button>
+            <button type="button" class="btn btn-accent" onclick="switchView('view-bitacora')">Ir al Cierre: Bitácora y Acta Ejecutiva &rarr;</button>
           </div>
         </div>
       </section>
@@ -1816,15 +1817,15 @@
             </div>
 
             <div class="export-actions">
-              <button class="btn btn-accent" onclick="downloadActa()">Descargar Acta Ejecutiva (.txt)</button>
-              <button class="btn btn-outline" onclick="copySummary()">Copiar Resumen al Portapapeles</button>
+              <button type="button" class="btn btn-accent" onclick="downloadActa()">Descargar Acta Ejecutiva (.txt)</button>
+              <button type="button" class="btn btn-outline" onclick="copySummary()">Copiar Resumen al Portapapeles</button>
               <span class="status-toast" id="status-msg">Guardado automáticamente en este navegador</span>
             </div>
           </div>
 
           <div class="block-nav-footer">
-            <button class="btn btn-outline" onclick="switchView('view-bloque3')">&larr; Volver al Bloque 3</button>
-            <button class="btn btn-primary" onclick="switchView('view-programa')">Volver al Inicio (Itinerario)</button>
+            <button type="button" class="btn btn-outline" onclick="switchView('view-bloque3')">&larr; Volver al Bloque 3</button>
+            <button type="button" class="btn btn-primary" onclick="switchView('view-programa')">Volver al Inicio (Itinerario)</button>
           </div>
         </div>
       </section>
@@ -1846,7 +1847,7 @@
           <span style="font-size:0.75rem; font-weight:700; color:var(--secondary); text-transform:uppercase;">Síntesis para Validación (Bloque 1)</span>
           <h3 style="color: var(--primary);">Lineamientos para el Reconocimiento Oficial de la Escuela Católica</h3>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-lineamientos')">Cerrar</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('modal-lineamientos')">Cerrar</button>
       </div>
 
       <div class="slide-viewer" id="slide-viewer">
@@ -1857,9 +1858,9 @@
         </div>
 
         <div class="slide-controls">
-          <button class="btn btn-outline btn-sm" onclick="prevSlide()">Anterior</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="prevSlide()">Anterior</button>
           <span class="slide-counter" id="slide-counter">1 / 12</span>
-          <button class="btn btn-secondary btn-sm" onclick="nextSlide()">Siguiente</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="nextSlide()">Siguiente</button>
         </div>
       </div>
 
@@ -1876,20 +1877,19 @@
   </div>
 
   <script>
-    const STORAGE_KEY_B1_Q   = 'cech_ped_b1_q_2026_v10';
-    const STORAGE_KEY_B1_RES = 'cech_ped_b1_res_2026_v10';
-    const STORAGE_KEY_B1_NOT = 'cech_ped_b1_not_2026_v10';
-    const STORAGE_KEY_EVAL   = 'cech_ped_eval_2026_v10';
-    const STORAGE_KEY_DREAMS = 'cech_ped_dreams_2026_v10';
-    const STORAGE_KEY_MATRIX = 'cech_ped_matrix_2027_v10';
-    const STORAGE_KEY_MISA   = 'cech_ped_misa_ciec_2027_v10';
-    const STORAGE_KEY_NOTES  = 'cech_ped_notes_2026_v10';
-    const STORAGE_KEY_NO_OLV = 'cech_ped_no_olvidar_2026_v10';
+    const STORAGE_KEY_B1_Q   = 'cech_ped_b1_q_2026_v11';
+    const STORAGE_KEY_B1_RES = 'cech_ped_b1_res_2026_v11';
+    const STORAGE_KEY_B1_NOT = 'cech_ped_b1_not_2026_v11';
+    const STORAGE_KEY_EVAL   = 'cech_ped_eval_2026_v11';
+    const STORAGE_KEY_DREAMS = 'cech_ped_dreams_2026_v11';
+    const STORAGE_KEY_MATRIX = 'cech_ped_matrix_2027_v11';
+    const STORAGE_KEY_MISA   = 'cech_ped_misa_ciec_2027_v11';
+    const STORAGE_KEY_NOTES  = 'cech_ped_notes_2026_v11';
+    const STORAGE_KEY_NO_OLV = 'cech_ped_no_olvidar_2026_v11';
 
     let currentFilter = 'TODOS';
     let currentSlideIdx = 0;
 
-    /* Tab & Infographic View Switcher */
     function switchView(viewId) {
       document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
       const targetPanel = document.getElementById(viewId);
@@ -1909,7 +1909,6 @@
       }
     }
 
-    /* Datos iniciales Bloque 3 (Óscar Pérez / CIEC) */
     const defaultB1Questions = [
       '¿Qué signos de esperanza y qué urgencias culturales observan hoy desde la mirada regional/interamericana (CIEC) en las escuelas católicas?',
       '¿Cómo acompañar a las familias y educadores para sostener la alianza educativa en contextos de fragilidad y desgaste?',
@@ -1924,7 +1923,6 @@
       }
     ];
 
-    /* Datos iniciales Propuesta Litúrgica X Encuentro Interamericano CIEC (9 y 10 abril 2027) */
     const defaultMisa = {
       monicion: 'Procesión de entrada con delegaciones de educadores de los países participantes de la CIEC portando la Cruz del Encuentro, la Biblia y recipientes con tierra de las naciones de América. Aspersión bautismal con agua bendita en el gozo de la II Semana de Pascua.',
       signos: 'Entronización del Evangeliario con cirios portados por docentes de educación pública y privada. Lecturas propias del viernes de la II Semana de Pascua (Hch 5, 34-42; Sal 26; Jn 6, 1-15). Oración Universal por las delegaciones en lenguas originarias y principales idiomas del continente (Español, Portugués, Inglés y Francés) en torno a Vida, Tecnología y Paz.',
@@ -2029,48 +2027,41 @@
     const defaultMatrixRows = [
       {
         id: 101,
-        trimestre: '1er Trimestre
-(Marzo - Mayo)',
-        insumo: '1. Lineamientos de Reconocimiento Eclesial: Presentación al Área de Educación y trámite ante la Asamblea Plenaria de la CECh (difusión nacional y guía diocesana tras aprobación plenaria).
-2. Ficha práctica Coordinador Pastoral: "Dignificar y cuidar al que anima y acompaña la Pastoral Educativa" (perfil, tiempos y respaldo directivo). Evaluar canal WhatsApp y enlaces para Encuentro 2027.',
+        trimestre: '1er Trimestre\n(Marzo - Mayo)',
+        insumo: '1. Lineamientos de Reconocimiento Eclesial: Presentación al Área de Educación y trámite ante la Asamblea Plenaria de la CECh (difusión nacional y guía diocesana tras aprobación plenaria).\n2. Ficha práctica Coordinador Pastoral: "Dignificar y cuidar al que anima y acompaña la Pastoral Educativa" (perfil, tiempos y respaldo directivo). Evaluar canal WhatsApp y enlaces para Encuentro 2027.',
         objetivo: 'Obj. 3 (Liderazgo pastoral) y Obj. 4 (Comunión diocesana)',
         responsable: ''
       },
       {
         id: 102,
-        trimestre: '2do Trimestre
-(Junio - Agosto)',
+        trimestre: '2do Trimestre\n(Junio - Agosto)',
         insumo: 'Ruta permanente "Misión de Esperanza - Educadores" (Fichas RIE): Reedición y ampliación enfocada en la vocación del educador como ministro y misionero, incorporando autocuidado, manejo del estrés docente, salud mental y convivencia educativa. Evaluar encuentro remoto.',
         objetivo: 'Obj. 3 (Orientaciones y formación de líderes)',
         responsable: ''
       },
       {
         id: 103,
-        trimestre: '3er Trimestre
-(Septiembre - Noviembre)',
+        trimestre: '3er Trimestre\n(Septiembre - Noviembre)',
         insumo: 'Ruta permanente "Misión de Esperanza - Familias y Apoderados" (Fichas RIE) y reedición serie Estudiantes: Herramientas pastorales cercanas para fortalecer la alianza familia-escuela, el acompañamiento socioemocional, la salud mental y la convivencia educativa.',
         objetivo: 'Obj. 4 (Pastoral orgánica y comunión)',
         responsable: ''
       },
       {
         id: 104,
-        trimestre: 'Cierre Anual
-(Noviembre - Diciembre)',
+        trimestre: 'Cierre Anual\n(Noviembre - Diciembre)',
         insumo: 'Subsidio breve de buenas prácticas: "De la carga a la red de apoyo" (experiencias exitosas de articulación y trabajo colaborativo entre Agrupaciones Diocesanas de Educación Católica).',
         objetivo: 'Obj. 2 (Consolidación de redes) y Obj. 4',
         responsable: ''
       },
       {
         id: 105,
-        trimestre: 'Transversal
-(Todo el año)',
+        trimestre: 'Transversal\n(Todo el año)',
         insumo: 'Subsidios breves de tiempo litúrgico y hitos escolares: Fichas y orientaciones pastorales para momentos significativos de la vida escolar (Día de la Mujer, Día del Estudiante, Semana Santa, Mes de María, entre otros).',
         objetivo: 'Obj. 2 y Obj. 4 (Servicio a comunidades)',
         responsable: ''
       }
     ];
 
-    /* Para No Olvidar */
     function saveNoOlvidar() {
       const data = {
         programa: document.getElementById('no-olvidar-programa').value,
@@ -2092,7 +2083,6 @@
       if (data.bloque3) document.getElementById('no-olvidar-bloque3').value = data.bloque3;
     }
 
-    /* Diálogo Óscar Pérez / CIEC */
     function loadB1Questions() {
       const saved = localStorage.getItem(STORAGE_KEY_B1_Q);
       return saved ? JSON.parse(saved) : [...defaultB1Questions];
@@ -2104,7 +2094,7 @@
       container.innerHTML = list.map((q, idx) => `
         <div class="question-item">
           <span>${escapeHtml(q)}</span>
-          <button class="delete-btn" title="Eliminar pregunta" onclick="deleteB1Question(${idx})">x</button>
+          <button type="button" class="delete-btn" title="Eliminar pregunta" onclick="deleteB1Question(${idx})">x</button>
         </div>
       `).join('');
     }
@@ -2145,7 +2135,7 @@
           <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener" style="font-size:0.88rem; font-weight:600; color:var(--primary); text-decoration:none;">
             ${escapeHtml(r.title)} &rarr;
           </a>
-          <button class="delete-btn" title="Quitar enlace" onclick="deleteB1Resource(${idx})">x</button>
+          <button type="button" class="delete-btn" title="Quitar enlace" onclick="deleteB1Resource(${idx})">x</button>
         </div>
       `).join('');
     }
@@ -2185,7 +2175,6 @@
       if (saved) document.getElementById('b1-notes').value = saved;
     }
 
-    /* Propuesta Litúrgica CIEC Abril 2027 */
     function loadMisa() {
       const saved = localStorage.getItem(STORAGE_KEY_MISA);
       const data = saved ? JSON.parse(saved) : defaultMisa;
@@ -2213,7 +2202,6 @@
       }
     }
 
-    /* Print Functions */
     function printSyntheticProgram() {
       document.body.classList.add('printing-program');
       window.print();
@@ -2230,7 +2218,6 @@
       }, 400);
     }
 
-    /* Slides Modal */
     function renderSlide() {
       const s = slidesData[currentSlideIdx];
       document.getElementById('slide-kicker').textContent = 'Lámina ' + (currentSlideIdx + 1) + ' de ' + slidesData.length + ' · ' + s.kicker;
@@ -2249,7 +2236,6 @@
       renderSlide();
     }
 
-    /* Evaluación Bloque 1 */
     function saveEval() {
       const levels = Array.from(document.querySelectorAll('.eval-level')).map(s => s.value);
       const data = {
@@ -2277,7 +2263,6 @@
       if (data.aprendizajes) document.getElementById('eval-aprendizajes').value = data.aprendizajes;
     }
 
-    /* Muro de Sueños Bloque 2 */
     function loadDreams() {
       const saved = localStorage.getItem(STORAGE_KEY_DREAMS);
       return saved ? JSON.parse(saved) : [...defaultDreams];
@@ -2307,7 +2292,7 @@
           <div>
             <div class="dream-card-top">
               <span class="cat-pill">${escapeHtml(item.category)}</span>
-              <button class="delete-btn" title="Eliminar tarjeta" onclick="deleteDream(${item.id})">x</button>
+              <button type="button" class="delete-btn" title="Eliminar tarjeta" onclick="deleteDream(${item.id})">x</button>
             </div>
             <div class="dream-text">
               ${item.dream1 ? `<strong>En los próximos años contará con:</strong> ${escapeHtml(item.dream1)}` : ''}
@@ -2373,7 +2358,6 @@
       renderDreams();
     }
 
-    /* Matriz 2027 Editable */
     function loadMatrixRows() {
       const saved = localStorage.getItem(STORAGE_KEY_MATRIX);
       return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultMatrixRows));
@@ -2403,7 +2387,7 @@
             <textarea class="cell-edit resp" rows="3" placeholder="Asignar responsables..." oninput="updateMatrixCell(${idx}, 'responsable', this.value)">${escapeHtml(r.responsable)}</textarea>
           </td>
           <td style="text-align: center; vertical-align: middle;">
-            <button class="row-del-btn" title="Eliminar fila" onclick="deleteMatrixRow(${idx})">x</button>
+            <button type="button" class="row-del-btn" title="Eliminar fila" onclick="deleteMatrixRow(${idx})">x</button>
           </td>
         </tr>
       `).join('');
@@ -2421,8 +2405,7 @@
       const rows = loadMatrixRows();
       rows.push({
         id: Date.now(),
-        trimestre: 'Nuevo periodo
-(Por definir)',
+        trimestre: 'Nuevo periodo\n(Por definir)',
         insumo: '',
         objetivo: 'Obj. 3 / Obj. 4',
         responsable: ''
@@ -2452,7 +2435,6 @@
       }
     }
 
-    /* Bitácora */
     function saveNotes() {
       const val = document.getElementById('closing-notes').value;
       localStorage.setItem(STORAGE_KEY_NOTES, val);
@@ -2555,8 +2537,7 @@
       lines.push('7. SÍNTESIS FINAL Y OBSERVACIONES GENERALES:');
       lines.push(notes || '(Sin observaciones adicionales registradas)');
 
-      return lines.join('
-');
+      return lines.join('\n');
     }
 
     function downloadActa() {
